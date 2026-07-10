@@ -174,8 +174,8 @@ h1, h2, h3, h4, h5, h6 {
   overflow: hidden;
   margin-bottom: 2rem;
   background-color: #faf8f5;
-  background-image: linear-gradient(to right, rgba(250, 248, 245, 0.98) 35%, rgba(250, 248, 245, 0.85) 60%, rgba(250, 248, 245, 0) 100%), url('./assets/vande_bharat_brand_blend.png');
-  background-size: contain;
+  background-image: linear-gradient(to right, rgba(250, 248, 245, 0.99) 35%, rgba(250, 248, 245, 0.8) 70%, rgba(250, 248, 245, 0.1) 100%), url('./assets/vande_bharat_brand_blend.png');
+  background-size: 90% 100%;
   background-position: right center;
   background-repeat: no-repeat;
   border: 1px solid var(--border-glass);
@@ -236,12 +236,23 @@ h1, h2, h3, h4, h5, h6 {
   letter-spacing: 0.05em;
 }
 
+/* Search Box Wrapper: flexbox row holding input + button */
+.search-box-wrapper {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  width: 100%;
+  position: relative;
+}
+
 .search-input {
   flex: 1;
+  min-width: 0; /* Prevents flex overflow */
   background: #ffffff;
   border: 1px solid var(--border-glass);
+  border-right: none;
   padding: 1rem 1.25rem;
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius-sm) 0 0 var(--radius-sm);
   color: var(--text-primary);
   font-family: var(--font-body);
   font-size: 1rem;
@@ -260,12 +271,14 @@ h1, h2, h3, h4, h5, h6 {
   font-weight: 600;
   border: none;
   padding: 0 1.5rem;
-  border-radius: var(--radius-sm);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
   cursor: pointer;
   transition: var(--transition-smooth);
   display: flex;
   align-items: center;
   gap: 0.5rem;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .search-button:hover {
@@ -2004,5 +2017,399 @@ textarea.form-control {
 .checkout-input:focus {
   border-color: var(--accent-saffron);
   outline: none;
+}
+
+/* ==========================================
+   Responsive Breakpoints: Mobile, Tablet, Laptop
+   ========================================== */
+
+/* Mobile devices (width up to 768px) */
+@media (max-width: 768px) {
+  /* Navbar Layout restructure using CSS Grid areas */
+  .navbar-container {
+    display: grid !important;
+    grid-template-areas: 
+      "logo buttons"
+      "links links" !important;
+    grid-template-columns: 1fr auto !important;
+    gap: 0.75rem !important;
+    padding: 0.75rem 1rem !important;
+  }
+  
+  .logo {
+    grid-area: logo !important;
+    justify-self: start !important;
+  }
+  
+  .navbar-container > div {
+    grid-area: buttons !important;
+    justify-self: end !important;
+  }
+  
+  .nav-links {
+    grid-area: links !important;
+    display: flex !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    padding-bottom: 0.35rem !important;
+    gap: 0.4rem !important;
+    scrollbar-width: none !important; /* Hide scrollbars Firefox */
+    width: 100% !important;
+    justify-content: flex-start !important;
+  }
+
+  .nav-links::-webkit-scrollbar {
+    display: none !important; /* Hide scrollbars Safari/Chrome */
+  }
+
+  .nav-link {
+    font-size: 0.82rem !important;
+    padding: 0.4rem 0.6rem !important;
+    flex: 0 0 auto !important;
+  }
+
+  /* Hero Section - Mobile Fix */
+  .hero {
+    /* Strong left-side gradient so text is always readable over the train bg */
+    background-image: linear-gradient(
+      to bottom,
+      rgba(250, 248, 245, 0.98) 0%,
+      rgba(250, 248, 245, 0.95) 60%,
+      rgba(250, 248, 245, 0.90) 100%
+    ), url('./assets/vande_bharat_brand_blend.png') !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    padding: 1.5rem 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+
+  /* Show only text column, hide the right-side Poha card on mobile */
+  .hero-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0 !important;
+    text-align: center !important;
+  }
+
+  .hero-brand-card-container {
+    display: none !important;
+  }
+
+  .hero-content {
+    align-items: center !important;
+  }
+
+  .hero-content .hero-title {
+    font-size: 1.85rem !important;
+    text-align: center !important;
+    margin-bottom: 0.6rem !important;
+    -webkit-text-fill-color: var(--text-primary) !important;
+    background: none !important;
+  }
+
+  .hero-content .hero-title span {
+    color: var(--accent-saffron) !important;
+    -webkit-text-fill-color: var(--accent-saffron) !important;
+  }
+
+  .hero-content .hero-tagline {
+    font-size: 0.72rem !important;
+    justify-content: center !important;
+  }
+
+  .hero-content .hero-desc {
+    font-size: 0.82rem !important;
+    text-align: center !important;
+    margin-bottom: 1rem !important;
+  }
+
+  .hero-content .search-button {
+    align-self: center !important;
+    padding: 0.6rem 1.4rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  /* Slider / Grid Responsiveness - 2-column compact cards on mobile */
+  .meals-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Compact card sizing on mobile */
+  .meal-card {
+    padding: 0.75rem !important;
+    border-radius: 10px !important;
+  }
+
+  .meal-card-img-wrapper {
+    aspect-ratio: 1 !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .meal-card-badge {
+    font-size: 0.6rem !important;
+    padding: 0.15rem 0.35rem !important;
+  }
+
+  .meal-card-name {
+    font-size: 0.82rem !important;
+    margin-bottom: 0.15rem !important;
+    letter-spacing: 0 !important;
+  }
+
+  .meal-card-desc {
+    font-size: 0.68rem !important;
+    margin-bottom: 0.4rem !important;
+    height: auto !important;
+    -webkit-line-clamp: 1 !important;
+  }
+
+  .meal-card-price {
+    font-size: 1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+
+  .meal-card-btn {
+    padding: 0.5rem 0.5rem !important;
+    font-size: 0.75rem !important;
+  }
+
+  /* Drawers - Full width on mobile */
+  .cart-drawer {
+    width: 100% !important;
+    max-width: 100% !important;
+    border-radius: 0 !important;
+  }
+
+  .cart-body {
+    padding: 1rem !important;
+  }
+
+  /* Content wrapper padding reduction on mobile */
+  .content-wrapper {
+    padding: 0.75rem !important;
+  }
+
+  /* Admin Partner Login Card - full width on mobile */
+  /* targets the inline-style card via its parent */
+  .tab-content-area > div > div[style] {
+    max-width: 100% !important;
+    margin: 1rem auto !important;
+    padding: 1.5rem 1rem !important;
+  }
+
+  /* Vendor / Rider portal wrapping */
+  .vendor-flex-wrap {
+    flex-direction: column !important;
+  }
+
+  /* Stats grid: 2 columns on mobile */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Stats card compact */
+  .stat-card {
+    padding: 0.85rem 0.5rem !important;
+  }
+
+  .stat-number {
+    font-size: 1.5rem !important;
+  }
+
+  .stat-label {
+    font-size: 0.72rem !important;
+  }
+
+  /* Meals section header */
+  .meals-slider-header h2 {
+    font-size: 1.1rem !important;
+  }
+
+  /* General heading down-scale on mobile */
+  h2 {
+    font-size: 1.25rem !important;
+  }
+
+  h3 {
+    font-size: 1.05rem !important;
+  }
+
+  /* Table overflow on mobile - let it scroll */
+  table {
+    display: block !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+  }
+
+  /* Glass panel full width */
+  .glass-panel {
+    padding: 1rem !important;
+  }
+
+  /* Checkout form on mobile */
+  .checkout-form {
+    padding-top: 1rem !important;
+  }
+
+  .checkout-btn {
+    padding: 0.75rem !important;
+    font-size: 0.9rem !important;
+  }
+
+  /* ──────────────────────────────────────────────────
+   * QUALITY DASHBOARD (FoodCompare) - Mobile Fixes
+   * ────────────────────────────────────────────────── */
+
+  /* Search bar: keep input+button on ONE row (pill), just compact */
+  .search-box-wrapper {
+    flex-direction: row !important; /* Never stack on mobile */
+  }
+
+  .search-input {
+    font-size: 0.82rem !important;
+    padding: 0.7rem 0.85rem !important;
+  }
+
+  .search-button {
+    padding: 0 1rem !important;
+    font-size: 0.82rem !important;
+  }
+
+  .search-button span {
+    display: none !important; /* Hide "Search" text on mobile — show only icon */
+  }
+
+  .search-button svg {
+    width: 16px !important;
+    height: 16px !important;
+  }
+
+  /* Stats grid: tight 2-column grid on mobile */
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 0.6rem !important;
+    margin-bottom: 1.25rem !important;
+  }
+
+  .stat-card {
+    padding: 0.75rem 0.5rem !important;
+  }
+
+  .stat-number {
+    font-size: 1.4rem !important;
+  }
+
+  .stat-label {
+    font-size: 0.65rem !important;
+    letter-spacing: 0 !important;
+  }
+
+  /* Compare container */
+  .compare-container {
+    gap: 0.75rem !important;
+  }
+
+  /* Compare cards: single column stacked on mobile */
+  .compare-card-row {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  /* Provider card compact on mobile */
+  .provider-card {
+    padding: 1rem !important;
+  }
+
+  .provider-header {
+    margin-bottom: 0.75rem !important;
+    padding-bottom: 0.5rem !important;
+  }
+
+  .provider-type {
+    font-size: 1rem !important;
+  }
+
+  .provider-subtitle {
+    font-size: 0.72rem !important;
+  }
+
+  .provider-badge {
+    font-size: 0.65rem !important;
+    padding: 0.2rem 0.4rem !important;
+  }
+
+  .score-main {
+    padding: 0.6rem 0 !important;
+    margin-bottom: 0.6rem !important;
+  }
+
+  .score-val {
+    font-size: 1.8rem !important;
+  }
+
+  .metric-list {
+    gap: 0.5rem !important;
+    margin-bottom: 0.75rem !important;
+  }
+
+  .metric-label-wrap {
+    font-size: 0.72rem !important;
+  }
+
+  .metric-bar-bg {
+    height: 5px !important;
+  }
+
+  .provider-action-btn {
+    padding: 0.55rem !important;
+    font-size: 0.8rem !important;
+  }
+
+  /* Water Guide: single column stacked */
+  .water-container {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+
+  .water-brand-card {
+    padding: 0.85rem !important;
+  }
+
+  .brand-name {
+    font-size: 0.95rem !important;
+  }
+
+  .brand-meta-grid {
+    font-size: 0.68rem !important;
+    gap: 0.25rem !important;
+  }
+
+  /* Pantry car rate card: single column on mobile */
+  .pantry-rate-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.5rem !important;
+  }
+}
+
+
+/* Tablet viewports (width between 769px and 1024px) */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .hero-grid {
+    grid-template-columns: 1.15fr 0.85fr !important;
+    gap: 1.5rem !important;
+  }
+
+  .hero-content .hero-title {
+    font-size: 2.1rem !important;
+  }
+
+  .hero-content .hero-desc {
+    font-size: 0.9rem !important;
+  }
+  
+  .cart-drawer {
+    width: 380px !important;
+  }
 }
 

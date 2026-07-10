@@ -156,7 +156,7 @@ export default function App() {
           <span className="badge badge-success" style={{ padding: "0.4rem 0.8rem" }}>Online & Cooking</span>
         </div>
 
-        <div style={{ display: "flex", gap: "2rem", flexWrap: "wrap" }}>
+        <div className="vendor-flex-wrap" style={{ display: "flex", gap: "2rem", flexWrap: "wrap" }}>
           {/* Active Orders List */}
           <div style={{ flex: 1, minWidth: "280px" }}>
             <h3 style={{ fontSize: "1.1rem", marginBottom: "1rem" }}>Active Orders</h3>
