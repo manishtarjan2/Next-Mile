@@ -125,23 +125,8 @@ export default function MealsStore({ onAddToCart }) {
 
   return (
     <div className="meals-section-container">
-      <header className="hero" style={{ marginBottom: "2rem", position: "relative" }}>
-        {/* Brand logo watermark integrated in the train background */}
-        <div style={{
-          position: "absolute",
-          bottom: "10%",
-          right: "26%",
-          width: "200px",
-          height: "200px",
-          backgroundImage: `url(${logoImg})`,
-          backgroundSize: "contain",
-          backgroundPosition: "center",
-          backgroundRepeat: "no-repeat",
-          opacity: "0.06",
-          pointerEvents: "none",
-          zIndex: 0
-        }} />
-        <div className="hero-grid" style={{ position: "relative", zIndex: 1 }}>
+      <header className="hero" style={{ marginBottom: "2rem" }}>
+        <div className="hero-grid">
         {/* Left Side: Slogan, Bullet checkpoints */}
         <div className="hero-content" style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <div className="hero-tagline" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
