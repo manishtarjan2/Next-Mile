@@ -125,42 +125,56 @@ export default function MealsStore({ onAddToCart }) {
 
   return (
     <div className="meals-section-container">
-      {/* Redesigned Hero matching user request image */}
-      <header className="hero" style={{ marginBottom: "2rem" }}>
-        <div className="hero-grid">
+      <header className="hero" style={{ marginBottom: "2rem", position: "relative" }}>
+        {/* Brand logo watermark integrated in the train background */}
+        <div style={{
+          position: "absolute",
+          bottom: "10%",
+          right: "26%",
+          width: "200px",
+          height: "200px",
+          backgroundImage: `url(${logoImg})`,
+          backgroundSize: "contain",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          opacity: "0.06",
+          pointerEvents: "none",
+          zIndex: 0
+        }} />
+        <div className="hero-grid" style={{ position: "relative", zIndex: 1 }}>
         {/* Left Side: Slogan, Bullet checkpoints */}
         <div className="hero-content" style={{ display: "flex", flexDirection: "column", justifyContent: "center" }}>
           <div className="hero-tagline" style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
             <img src={logoImg} alt="logo" style={{ width: "24px", height: "24px", borderRadius: "50%" }} />
             <span>GOOD FOOD. EVERY JOURNEY. TOGETHER.</span>
           </div>
-          <h1 className="hero-title" style={{ fontSize: "3.2rem", color: "var(--text-primary)" }}>
+          <h1 className="hero-title" style={{ fontSize: "2.3rem", color: "var(--text-primary)", lineHeight: "1.2" }}>
             Good Food.<br />Every Journey.<br /><span style={{ color: "var(--accent-saffron)" }}>Together.</span>
           </h1>
-          <p className="hero-desc" style={{ fontSize: "1.1rem", color: "var(--text-secondary)" }}>
+          <p className="hero-desc" style={{ fontSize: "0.92rem", color: "var(--text-secondary)", margin: "0 0 1.25rem 0" }}>
             Ready to eat. Made with love. Delivered to your journey seat. Spotless packaging, FSSAI assured purity, and instant hot meals in just 2 minutes.
           </p>
 
-          <div style={{ display: "flex", gap: "1.5rem", flexWrap: "wrap", marginBottom: "2rem" }}>
+          <div style={{ display: "flex", gap: "1.25rem", flexWrap: "wrap", marginBottom: "1.25rem" }}>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-              <span style={{ color: "green", fontSize: "1.2rem" }}>🌿</span>
+              <span style={{ color: "green", fontSize: "1.1rem" }}>🌿</span>
               <div style={{ display: "flex", flexDirection: "column" }}>
-                <strong style={{ fontSize: "0.8rem", color: "var(--text-primary)" }}>NO ADDED</strong>
-                <span style={{ fontSize: "0.7rem", color: "var(--text-secondary)" }}>PRESERVATIVES</span>
+                <strong style={{ fontSize: "0.75rem", color: "var(--text-primary)" }}>NO ADDED</strong>
+                <span style={{ fontSize: "0.65rem", color: "var(--text-secondary)" }}>PRESERVATIVES</span>
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-              <span style={{ color: "var(--accent-saffron)", fontSize: "1.2rem" }}>🛡️</span>
+              <span style={{ color: "var(--accent-saffron)", fontSize: "1.1rem" }}>🛡️</span>
               <div style={{ display: "flex", flexDirection: "column" }}>
-                <strong style={{ fontSize: "0.8rem", color: "var(--text-primary)" }}>HYGIENIC</strong>
-                <span style={{ fontSize: "0.7rem", color: "var(--text-secondary)" }}>& SAFE AUDITED</span>
+                <strong style={{ fontSize: "0.75rem", color: "var(--text-primary)" }}>HYGIENIC</strong>
+                <span style={{ fontSize: "0.65rem", color: "var(--text-secondary)" }}>& SAFE AUDITED</span>
               </div>
             </div>
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
-              <span style={{ color: "var(--accent-gold)", fontSize: "1.2rem" }}>⏱️</span>
+              <span style={{ color: "var(--accent-gold)", fontSize: "1.1rem" }}>⏱️</span>
               <div style={{ display: "flex", flexDirection: "column" }}>
-                <strong style={{ fontSize: "0.8rem", color: "var(--text-primary)" }}>READY IN</strong>
-                <span style={{ fontSize: "0.7rem", color: "var(--text-secondary)" }}>2 MINUTES</span>
+                <strong style={{ fontSize: "0.75rem", color: "var(--text-primary)" }}>READY IN</strong>
+                <span style={{ fontSize: "0.65rem", color: "var(--text-secondary)" }}>2 MINUTES</span>
               </div>
             </div>
           </div>
@@ -173,8 +187,8 @@ export default function MealsStore({ onAddToCart }) {
             }}
             style={{ 
               alignSelf: "flex-start", 
-              padding: "0.9rem 2rem", 
-              fontSize: "1rem", 
+              padding: "0.6rem 1.5rem", 
+              fontSize: "0.85rem", 
               borderRadius: "30px", 
               display: "flex", 
               alignItems: "center", 
@@ -193,44 +207,44 @@ export default function MealsStore({ onAddToCart }) {
 
         {/* Right Side: Featured Meal Tray mockup */}
         <div className="hero-brand-card-container">
-          <div className="hero-brand-card glass-panel" style={{ width: "100%", padding: "1.5rem", position: "relative" }}>
-            <span style={{ position: "absolute", top: "1rem", right: "1rem", background: "red", color: "white", fontWeight: "bold", fontSize: "0.8rem", padding: "0.25rem 0.5rem", borderRadius: "5px", zIndex: 2 }}>
+          <div className="hero-brand-card glass-panel" style={{ width: "100%", padding: "1rem", position: "relative", maxWidth: "300px" }}>
+            <span style={{ position: "absolute", top: "0.75rem", right: "0.75rem", background: "red", color: "white", fontWeight: "bold", fontSize: "0.7rem", padding: "0.2rem 0.4rem", borderRadius: "4px", zIndex: 2 }}>
               ONLY ₹49
             </span>
-            <div style={{ width: "100%", height: "240px", borderRadius: "10px", overflow: "hidden", marginBottom: "1rem", border: "1px solid var(--bg-tertiary)" }}>
+            <div style={{ width: "100%", height: "160px", borderRadius: "8px", overflow: "hidden", marginBottom: "0.75rem", border: "1px solid var(--bg-tertiary)" }}>
               {renderMealPackageMock(meals[0])}
             </div>
             
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1rem" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "0.75rem" }}>
               <div>
-                <h3 style={{ fontSize: "1.3rem", fontWeight: "800", display: "flex", alignItems: "center", gap: "0.5rem" }}>
+                <h3 style={{ fontSize: "1.05rem", fontWeight: "800", display: "flex", alignItems: "center", gap: "0.4rem" }}>
                   POHA
-                  <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "12px", height: "12px", border: "1.5px solid green" }}>
-                    <div style={{ width: "6px", height: "6px", borderRadius: "50%", background: "green" }} />
+                  <div style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: "10px", height: "10px", border: "1.5px solid green" }}>
+                    <div style={{ width: "4px", height: "4px", borderRadius: "50%", background: "green" }} />
                   </div>
                 </h3>
-                <p style={{ fontSize: "0.85rem", color: "var(--text-secondary)" }}>Light, Tasty & Wholesome Travel Snack</p>
+                <p style={{ fontSize: "0.75rem", color: "var(--text-secondary)" }}>Light, Tasty Travel Snack</p>
               </div>
-              <div style={{ fontSize: "1.4rem", fontWeight: "800", color: "var(--accent-saffron)" }}>₹49</div>
+              <div style={{ fontSize: "1.15rem", fontWeight: "800", color: "var(--accent-saffron)" }}>₹49</div>
             </div>
 
             <button 
               className="meal-card-btn" 
               onClick={() => onAddToCart(meals[0])}
-              style={{ padding: "0.85rem 1rem", fontSize: "0.95rem", borderRadius: "8px" }}
+              style={{ padding: "0.6rem 1rem", fontSize: "0.85rem", borderRadius: "6px" }}
             >
               🛒 ADD TO CART
             </button>
             
-            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "var(--text-muted)", marginTop: "1rem", borderTop: "1px solid var(--bg-tertiary)", paddingTop: "0.75rem" }}>
-              <span>Preparation: 2 Mins</span>
-              <span>Net Weight: 100g</span>
-              <span style={{ color: "green", fontWeight: "600" }}>Vegetarian</span>
+            <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.65rem", color: "var(--text-muted)", marginTop: "0.75rem", borderTop: "1px solid var(--bg-tertiary)", paddingTop: "0.5rem" }}>
+              <span>Prep: 2 Mins</span>
+              <span>Weight: 100g</span>
+              <span style={{ color: "green", fontWeight: "600" }}>Veg</span>
+            </div>
           </div>
         </div>
       </div>
-    </div>
-  </header>
+    </header>
 
       {/* Slogan separator */}
       <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "1rem", margin: "1rem 0" }}>
